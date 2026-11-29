@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What Did I Miss? — Local-First AI Chat Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -14,14 +15,19 @@
         extend: {
           colors: {
             brand: {
-              orange: '#f95f19',
-              orangeDark: '#e04a09',
-              orangeLight: '#ff7738',
-              orangeSoft: '#fff5f0',
-              navy: '#0c192c',
-              navyDark: '#08101d',
-              navyLight: '#14253f'
+              orange: '#ea580c',
+              orangeDark: '#c2410c',
+              orangeLight: '#f97316',
+              orangeSubtle: '#fff7ed',
+              orangeBorder: '#fed7aa',
+              navy: '#090d16',
+              navyLight: '#111827',
+              navyBorder: '#1f2937'
             }
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
+            cardHover: '0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04)'
           }
         }
       }
@@ -30,57 +36,68 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
+    /* Custom sleek scrollbar for list containers */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-orange selection:text-white">
+<body class="bg-[#f8fafc] text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-orange selection:text-white">
 
   <!-- ============================================================== -->
-  <!-- 1. TOP HEADER (Clean White Bar with Brand, Privacy Meta, & CTA) -->
+  <!-- 1. EXECUTIVE COMMAND BAR (Consolidated Clean Top Bar)           -->
   <!-- ============================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-50 shadow-card">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center gap-4">
       
-      <!-- Brand Logo -->
+      <!-- Brand & Position Tagline -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white shadow-md shadow-orange-500/30">
+        <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white shadow-sm shadow-orange-500/20">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <div>
           <a href="#" class="flex items-baseline gap-1">
-            <span class="text-xl font-black tracking-tight text-brand-navy">WHAT DID I MISS<span class="text-brand-orange">.</span></span>
+            <span class="text-lg font-black tracking-tight text-slate-900">WHAT DID I MISS<span class="text-brand-orange">.</span></span>
           </a>
-          <p class="text-[11px] font-medium text-slate-400">Local-First AI Chat Intelligence & Prioritizer</p>
+          <p class="text-xs font-medium text-slate-500">Local-First Chat Prioritization & Intelligence</p>
         </div>
       </div>
 
-      <!-- Right Meta Info & Session Lock CTA -->
-      <div class="flex items-center gap-4 sm:gap-6 text-xs">
+      <!-- Live Metadata & Security Actions -->
+      <div class="flex items-center gap-3 sm:gap-4 text-xs">
         
-        <!-- Privacy Badge -->
-        <div class="hidden sm:flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
-          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-          <div>
-            <span class="font-bold text-slate-700">100% On-Device</span>
-            <span class="text-slate-400 text-[11px] block">Zero Cloud Egress</span>
-          </div>
+        <!-- Air-Gap Status Indicator -->
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3 py-1.5 rounded-lg text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-semibold text-slate-800">100% On-Device</span>
+          <span class="text-slate-400 hidden md:inline">• Zero Cloud Egress</span>
         </div>
 
-        <!-- Security / Execution Speed Badge -->
-        <div class="hidden md:flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+        <!-- Prompt-Guard Status -->
+        <div class="hidden lg:flex items-center gap-1.5 bg-slate-50 border border-slate-200/80 px-3 py-1.5 rounded-lg text-slate-600">
           <i data-lucide="shield-check" class="w-4 h-4 text-brand-orange"></i>
-          <div>
-            <span class="font-bold text-slate-700">Prompt-Guard Active</span>
-            <span class="text-slate-400 text-[11px] block">Sub-10ms Processing</span>
-          </div>
+          <span class="font-semibold text-slate-700">Prompt-Guard</span>
+          <span class="text-slate-400">Sub-10ms</span>
         </div>
 
-        <!-- Session Lock Button (Orange CTA styled like template) -->
-        <button onclick="togglePinLock()" id="pinLockBtn" class="bg-brand-orange hover:bg-brand-orangeDark text-white font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-wider transition shadow-sm flex items-center gap-1.5">
+        <!-- Session Lock Button (Privacy Screen Vault) -->
+        <button onclick="togglePinLock()" id="pinLockBtn" class="bg-brand-orange hover:bg-brand-orangeDark text-white font-semibold px-3.5 py-1.5 rounded-lg text-xs transition duration-150 shadow-sm active:scale-[0.98] flex items-center gap-1.5">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
           <span id="pinLockLabel">Session Lock</span>
         </button>
@@ -91,35 +108,35 @@
   </header>
 
   <!-- ============================================================== -->
-  <!-- 2. DARK NAV TOOLBAR (Deep Navy Toolbar with Presets & Live Search) -->
+  <!-- 2. SCENARIO TOOLBAR (Obsidian Slate with Presets & Live Q&A)    -->
   <!-- ============================================================== -->
-  <nav class="bg-brand-navy text-white shadow-md">
+  <nav class="bg-brand-navy text-white shadow-md border-b border-brand-navyBorder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-3 py-2.5">
       
-      <!-- Scenario Selector Buttons -->
-      <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-semibold py-1">
-        <span class="text-slate-400 text-[11px] uppercase tracking-wider font-bold mr-1 flex items-center gap-1">
-          <i data-lucide="database" class="w-3 h-3 text-brand-orange"></i> Presets:
+      <!-- Scenario Presets -->
+      <div class="flex items-center gap-2 overflow-x-auto text-xs py-0.5">
+        <span class="text-slate-400 text-xs uppercase tracking-wider font-bold mr-1 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-orange"></i> Scenarios:
         </span>
-        <button onclick="loadDataset('incident')" class="px-3 py-1.5 rounded-md hover:bg-brand-navyLight hover:text-brand-orange text-orange-200 transition flex items-center gap-1.5 border border-orange-500/30">
-          🚨 Production Bug
+        <button id="tab-incident" onclick="selectPreset('incident')" class="preset-tab px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5 bg-brand-orange/20 text-orange-200 border border-brand-orange/40 hover:bg-brand-orange/30">
+          🚨 Production Outage
         </button>
-        <button onclick="loadDataset('slack')" class="px-3 py-1.5 rounded-md hover:bg-brand-navyLight hover:text-brand-orange text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
-          🚀 Slack Launch
+        <button id="tab-slack" onclick="selectPreset('slack')" class="preset-tab px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5 text-slate-300 border border-slate-700/80 hover:bg-slate-800 hover:text-white">
+          🚀 Slack v3.0 Launch
         </button>
-        <button onclick="loadDataset('conflict')" class="px-3 py-1.5 rounded-md hover:bg-brand-navyLight hover:text-brand-orange text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
-          ⚔️ Ambiguity Conflict
+        <button id="tab-conflict" onclick="selectPreset('conflict')" class="preset-tab px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5 text-slate-300 border border-slate-700/80 hover:bg-slate-800 hover:text-white">
+          ⚔️ Directive Conflict
         </button>
-        <button onclick="loadDataset('adversarial')" class="px-3 py-1.5 rounded-md hover:bg-brand-navyLight hover:text-brand-orange text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
+        <button id="tab-adversarial" onclick="selectPreset('adversarial')" class="preset-tab px-3 py-1.5 rounded-lg transition font-medium flex items-center gap-1.5 text-slate-300 border border-slate-700/80 hover:bg-slate-800 hover:text-white">
           🛡️ Override Attack
         </button>
       </div>
 
       <!-- Quick Q&A Search in Toolbar -->
-      <div class="flex items-center py-1">
-        <div class="relative w-64 md:w-80">
-          <input type="text" id="navSearchInput" placeholder="Ask anything about this chat..." class="w-full bg-brand-navyDark text-white placeholder-slate-400 text-xs rounded-full pl-3.5 pr-8 py-1.5 border border-slate-700 focus:outline-none focus:border-brand-orange font-medium" onkeydown="if(event.key==='Enter') runNavSearch()">
-          <button onclick="runNavSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-orange transition">
+      <div class="flex items-center py-0.5">
+        <div class="relative w-64 md:w-72">
+          <input type="text" id="navSearchInput" placeholder="Ask anything about chat..." class="w-full bg-slate-900/90 text-white placeholder-slate-400 text-xs rounded-lg pl-3 pr-8 py-1.5 border border-slate-700 focus:outline-none focus:border-brand-orange font-medium transition" onkeydown="if(event.key==='Enter') runNavSearch()">
+          <button onclick="runNavSearch()" aria-label="Search chat" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-orange transition">
             <i data-lucide="search" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -129,56 +146,56 @@
   </nav>
 
   <!-- ============================================================== -->
-  <!-- 3. FOUR SIGNATURE STAT / FEATURE BLOCKS (Template Inspired) -->
+  <!-- 3. FOUR INTEGRATED METRIC CARDS (Contextual Status Gauges)       -->
   <!-- ============================================================== -->
-  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-4">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       
-      <!-- Card 1: Vibrant Orange -->
-      <div class="bg-brand-orange text-white p-5 rounded-xl shadow-sm flex items-center justify-between hover:shadow-md transition">
+      <!-- Card 1: Urgent Alerts -->
+      <div class="bg-white border border-slate-200/90 p-4 sm:p-5 rounded-xl shadow-card hover:shadow-cardHover transition duration-150 flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-white/80">Urgent Alerts</span>
-          <div id="metricAlertsCount" class="text-3xl font-extrabold font-mono-code">0</div>
-          <p class="text-[11px] text-white/90">P0 / P1 Emergency Issues</p>
+          <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Urgent Alerts</span>
+          <div id="metricAlertsCount" class="text-2xl sm:text-3xl font-extrabold font-mono-code text-rose-600">0</div>
+          <p class="text-xs text-slate-500">P0 / P1 Active Blockers</p>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-          <i data-lucide="alert-octagon" class="w-6 h-6 text-white"></i>
+        <div class="w-11 h-11 rounded-lg bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center">
+          <i data-lucide="alert-octagon" class="w-5 h-5"></i>
         </div>
       </div>
 
-      <!-- Card 2: Deep Navy -->
-      <div class="bg-brand-navy text-white p-5 rounded-xl shadow-sm flex items-center justify-between hover:shadow-md transition">
+      <!-- Card 2: Action Items -->
+      <div class="bg-white border border-slate-200/90 p-4 sm:p-5 rounded-xl shadow-card hover:shadow-cardHover transition duration-150 flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Action Items</span>
-          <div id="metricActionsCount" class="text-3xl font-extrabold text-brand-orange font-mono-code">0</div>
-          <p class="text-[11px] text-slate-300">Tasks with Deadlines</p>
+          <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Action Items</span>
+          <div id="metricActionsCount" class="text-2xl sm:text-3xl font-extrabold font-mono-code text-slate-900">0</div>
+          <p class="text-xs text-slate-500">Tasks with Deadlines</p>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-          <i data-lucide="check-square" class="w-6 h-6 text-brand-orange"></i>
+        <div class="w-11 h-11 rounded-lg bg-orange-50 text-brand-orange border border-orange-100 flex items-center justify-center">
+          <i data-lucide="check-square" class="w-5 h-5"></i>
         </div>
       </div>
 
-      <!-- Card 3: Vibrant Orange -->
-      <div class="bg-brand-orange text-white p-5 rounded-xl shadow-sm flex items-center justify-between hover:shadow-md transition">
+      <!-- Card 3: Decisions Finalized -->
+      <div class="bg-white border border-slate-200/90 p-4 sm:p-5 rounded-xl shadow-card hover:shadow-cardHover transition duration-150 flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-white/80">Decisions Finalized</span>
-          <div id="metricDecisionsCount" class="text-3xl font-extrabold font-mono-code">0</div>
-          <p class="text-[11px] text-white/90">Confirmed Consensus</p>
+          <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Decisions</span>
+          <div id="metricDecisionsCount" class="text-2xl sm:text-3xl font-extrabold font-mono-code text-emerald-600">0</div>
+          <p class="text-xs text-slate-500">Confirmed Consensus</p>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-          <i data-lucide="scale" class="w-6 h-6 text-white"></i>
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
+          <i data-lucide="award" class="w-5 h-5"></i>
         </div>
       </div>
 
-      <!-- Card 4: Deep Navy -->
-      <div class="bg-brand-navy text-white p-5 rounded-xl shadow-sm flex items-center justify-between hover:shadow-md transition">
+      <!-- Card 4: Signal Density -->
+      <div class="bg-white border border-slate-200/90 p-4 sm:p-5 rounded-xl shadow-card hover:shadow-cardHover transition duration-150 flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Signal Density</span>
-          <div id="metricSignalRatio" class="text-3xl font-extrabold text-brand-orange font-mono-code">0%</div>
-          <p class="text-[11px] text-slate-300">High-Signal Ratio</p>
+          <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Signal Density</span>
+          <div id="metricSignalRatio" class="text-2xl sm:text-3xl font-extrabold font-mono-code text-slate-900">0%</div>
+          <p class="text-xs text-slate-500">Work vs. Chatter Ratio</p>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-          <i data-lucide="activity" class="w-6 h-6 text-brand-orange"></i>
+        <div class="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center">
+          <i data-lucide="activity" class="w-5 h-5"></i>
         </div>
       </div>
 
@@ -186,43 +203,50 @@
   </section>
 
   <!-- ============================================================== -->
-  <!-- 4. MAIN INTERACTIVE WORKSPACE (Clean, Responsive Card Dashboard) -->
+  <!-- 4. MAIN INTERACTIVE WORKSPACE (Sleek 65/35 Split)                -->
   <!-- ============================================================== -->
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 space-y-6">
     
     <!-- Locked Session Overlay (Privacy PIN Vault) -->
-    <div id="lockedOverlay" class="hidden p-10 bg-white border border-slate-200 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl">
-      <div class="w-14 h-14 bg-orange-100 text-brand-orange rounded-full flex items-center justify-center mx-auto">
-        <i data-lucide="shield-lock" class="w-7 h-7"></i>
+    <div id="lockedOverlay" class="hidden p-8 sm:p-10 bg-white border border-slate-200/90 rounded-2xl text-center space-y-4 max-w-md mx-auto shadow-xl transition-all">
+      <div class="w-13 h-13 p-3.5 bg-orange-50 border border-brand-orangeBorder text-brand-orange rounded-xl inline-flex items-center justify-center mx-auto">
+        <i data-lucide="shield-alert" class="w-7 h-7"></i>
       </div>
-      <h2 class="text-xl font-extrabold text-slate-900">Session Vault Locked</h2>
-      <p class="text-xs text-slate-500">Your chat digest is masked for screen privacy. Enter your client PIN to view.</p>
-      <input type="password" id="pinInput" maxlength="6" placeholder="Enter PIN (Default: 1234)" class="w-48 mx-auto text-center bg-slate-50 border border-slate-300 rounded-lg py-2.5 px-4 text-sm font-mono tracking-widest focus:ring-2 focus:ring-brand-orange outline-none">
-      <div>
-        <button onclick="unlockSession()" class="bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-bold px-6 py-2.5 rounded-md transition uppercase tracking-wider">Unlock Vault</button>
+      <div class="space-y-1">
+        <h2 class="text-xl font-extrabold text-slate-900">Session Vault Locked</h2>
+        <p class="text-xs text-slate-500 leading-relaxed">Your chat digest is masked for screen privacy. Enter your client PIN to restore the dashboard.</p>
       </div>
-      <p id="pinError" class="text-xs text-rose-500 font-semibold hidden">Incorrect PIN. Try 1234.</p>
+      <div class="space-y-3 pt-2">
+        <input type="password" id="pinInput" maxlength="6" placeholder="Enter PIN (Default: 1234)" class="w-48 mx-auto text-center bg-slate-50 border border-slate-300 rounded-lg py-2.5 px-4 text-sm font-mono-code tracking-widest focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange outline-none">
+        <div>
+          <button onclick="unlockSession()" class="bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-bold px-6 py-2.5 rounded-lg transition uppercase tracking-wider shadow-sm">
+            Unlock Vault
+          </button>
+        </div>
+        <p id="pinError" class="text-xs text-rose-600 font-semibold hidden">Incorrect PIN. (Default PIN: 1234)</p>
+      </div>
     </div>
 
     <!-- Active Workspace Container -->
     <div id="mainWorkspace" class="space-y-6">
 
-      <!-- Chat Input & Configuration Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+      <!-- Chat Input Card -->
+      <div class="bg-white rounded-xl border border-slate-200/90 shadow-card p-5 sm:p-6 space-y-4">
         
         <div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Conversation Transcript Input</h2>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900">Chat Backlog & Transcript</h2>
+            <span class="text-xs font-normal text-slate-500 hidden sm:inline">— WhatsApp, Slack, Teams, or Raw Logs</span>
           </div>
           
-          <div class="flex items-center gap-3">
-            <label class="cursor-pointer text-xs font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 transition">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload File (.txt / .json)
+          <div class="flex items-center gap-3 text-xs">
+            <label class="cursor-pointer font-bold text-brand-orange hover:text-brand-orangeDark flex items-center gap-1.5 transition">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Upload File (.txt / .json)
               <input type="file" id="fileUpload" accept=".txt,.json,.log,.vtt" class="hidden" onchange="handleFileUpload(event)">
             </label>
             <span class="text-slate-300">|</span>
-            <button onclick="document.getElementById('chatInput').value=''; runAnalysis();" class="text-xs font-medium text-slate-400 hover:text-slate-600 transition">
+            <button onclick="document.getElementById('chatInput').value=''; runAnalysis();" class="font-medium text-slate-500 hover:text-slate-800 transition">
               Clear
             </button>
           </div>
@@ -232,29 +256,29 @@
           
           <!-- Textarea (Left 3 Columns) -->
           <div class="lg:col-span-3 space-y-2">
-            <textarea id="chatInput" rows="7" placeholder="Paste unformatted chat messages from WhatsApp, Slack, or Teams here, or click one of the preset buttons above..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-mono-code text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange transition resize-y"></textarea>
+            <textarea id="chatInput" rows="7" placeholder="Paste unformatted chat messages from WhatsApp, Slack, or Teams here, or click one of the preset scenario buttons above..." class="w-full bg-slate-50/70 border border-slate-200 rounded-lg p-3.5 text-xs font-mono-code text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange transition resize-y leading-relaxed"></textarea>
           </div>
 
           <!-- Controls & Submit (Right 1 Column) -->
-          <div class="space-y-4 flex flex-col justify-between bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="space-y-4 flex flex-col justify-between bg-slate-50 p-4 rounded-lg border border-slate-200/80">
             <div class="space-y-3">
               <div>
                 <label for="myUsername" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
                   My Handle / Name
                 </label>
-                <input id="myUsername" type="text" value="Aaditya" placeholder="e.g. Aaditya" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-mono-code text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                <p class="text-[11px] text-slate-500 mt-1">Filters direct pings & tasks assigned to you.</p>
+                <input id="myUsername" type="text" value="Aaditya" placeholder="e.g. Aaditya" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-mono-code text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-orange/20 focus:border-brand-orange transition">
+                <p class="text-xs text-slate-500 mt-1">Pinpoints tasks and pings assigned to you.</p>
               </div>
 
-              <div class="text-[11px] text-slate-500 space-y-1 pt-2 border-t border-slate-200">
-                <div class="font-bold text-slate-700 flex items-center gap-1">
-                  <i data-lucide="check" class="w-3.5 h-3.5 text-brand-orange"></i> Zero Cloud Egress
+              <div class="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-200">
+                <div class="font-bold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="check" class="w-3.5 h-3.5 text-brand-orange"></i> Air-Gapped Privacy
                 </div>
-                <div>Your messages stay in local device memory.</div>
+                <div class="text-slate-500">All data stays in browser memory.</div>
               </div>
             </div>
 
-            <button id="processBtn" onclick="runAnalysis()" class="w-full bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2">
+            <button id="processBtn" onclick="runAnalysis()" class="w-full bg-brand-orange hover:bg-brand-orangeDark text-white font-bold py-3 px-4 rounded-lg text-xs uppercase tracking-wider transition shadow-sm active:scale-[0.99] flex items-center justify-center gap-2">
               <i data-lucide="zap" class="w-4 h-4"></i> Run Catch-Up Digest
             </button>
           </div>
@@ -263,7 +287,8 @@
 
       </div>
 
-      <div id="errorBox" class="hidden p-4 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-center gap-2 font-medium"></div>
+      <!-- Error Notice Box -->
+      <div id="errorBox" class="hidden p-4 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs flex items-center gap-2.5 font-medium"></div>
 
       <!-- Urgent Alert Banner -->
       <div id="urgentAlertsContainer" class="hidden space-y-2"></div>
@@ -271,54 +296,54 @@
       <!-- Analysis Results Dashboard -->
       <div id="resultsDashboard" class="hidden space-y-6">
 
-        <!-- Executive Briefing Card -->
-        <div class="bg-white border-l-4 border-brand-orange rounded-xl border-y border-r border-slate-200 p-6 shadow-sm space-y-3">
+        <!-- Executive Catch-Up Briefing Card -->
+        <div class="bg-white border-l-4 border-brand-orange rounded-xl border-y border-r border-slate-200/90 p-5 sm:p-6 shadow-card space-y-3">
           <div class="flex justify-between items-center">
             <h3 class="text-xs font-bold uppercase tracking-wider text-brand-orange flex items-center gap-1.5">
               <i data-lucide="file-text" class="w-4 h-4"></i> Executive Catch-Up Briefing
             </h3>
             <span id="digestStatsBadge" class="text-xs bg-slate-100 border border-slate-200 px-3 py-1 rounded-full text-slate-600 font-mono-code font-semibold"></span>
           </div>
-          <p id="digestSummaryText" class="text-sm text-slate-700 leading-relaxed"></p>
+          <p id="digestSummaryText" class="text-sm text-slate-700 leading-relaxed font-normal"></p>
         </div>
 
         <!-- 3-Column Signals Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           
           <!-- Column 1: Action Items -->
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3 flex flex-col">
+          <div class="bg-white border border-slate-200/90 rounded-xl p-5 shadow-card space-y-3 flex flex-col">
             <div class="flex justify-between items-center pb-2 border-b border-slate-100">
               <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange"></i> Action Items & Tasks
               </h4>
-              <span id="actionBadge" class="text-xs bg-orange-100 text-brand-orange px-2 py-0.5 rounded font-mono font-bold">0</span>
+              <span id="actionBadge" class="text-xs bg-orange-50 text-brand-orange border border-orange-100 px-2 py-0.5 rounded font-mono-code font-bold">0</span>
             </div>
-            <ul id="actionList" class="space-y-2.5 text-xs flex-1 overflow-y-auto max-h-80"></ul>
+            <ul id="actionList" class="space-y-2.5 text-xs flex-1 overflow-y-auto max-h-80 custom-scroll pr-1"></ul>
           </div>
 
           <!-- Column 2: Direct Mentions for You -->
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3 flex flex-col">
+          <div class="bg-white border border-slate-200/90 rounded-xl p-5 shadow-card space-y-3 flex flex-col">
             <div class="flex justify-between items-center pb-2 border-b border-slate-100">
               <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="at-sign" class="w-4 h-4 text-blue-600"></i> Mentions For You
               </h4>
-              <span id="mentionBadge" class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">0</span>
+              <span id="mentionBadge" class="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded font-mono-code font-bold">0</span>
             </div>
-            <ul id="mentionList" class="space-y-2.5 text-xs flex-1 overflow-y-auto max-h-80"></ul>
+            <ul id="mentionList" class="space-y-2.5 text-xs flex-1 overflow-y-auto max-h-80 custom-scroll pr-1"></ul>
           </div>
 
           <!-- Column 3: Decisions & Ambiguity Resolution -->
-          <div class="space-y-6">
+          <div class="space-y-5">
             <!-- Confirmed Decisions -->
-            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-2.5">
+            <div class="bg-white border border-slate-200/90 rounded-xl p-5 shadow-card space-y-2.5">
               <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                <i data-lucide="award" class="w-4 h-4 text-purple-600"></i> Confirmed Decisions
+                <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i> Confirmed Decisions
               </h4>
-              <ul id="decisionList" class="space-y-1.5 text-xs text-slate-600 list-disc list-inside"></ul>
+              <ul id="decisionList" class="space-y-1.5 text-xs text-slate-700 list-disc list-inside"></ul>
             </div>
 
             <!-- Ambiguities & Conflicts -->
-            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 shadow-sm space-y-2.5">
+            <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-5 shadow-card space-y-2.5">
               <h4 class="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> Ambiguities & Conflicts
               </h4>
@@ -329,70 +354,70 @@
         </div>
 
         <!-- Conversation Health Diagnostics Section -->
-        <div id="diagnosticsSection" class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+        <div id="diagnosticsSection" class="bg-white border border-slate-200/90 rounded-xl p-5 sm:p-6 shadow-card space-y-4">
           <div class="flex justify-between items-center pb-3 border-b border-slate-100">
             <div>
               <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="activity" class="w-4 h-4 text-brand-orange"></i> Conversation Health Diagnostics
               </h4>
-              <p class="text-[11px] text-slate-500">Measures signal efficiency, team stress, and dropped inquiries.</p>
+              <p class="text-xs text-slate-500">Measures signal efficiency, team tension, and dropped inquiries.</p>
             </div>
-            <span class="text-xs font-mono-code text-slate-400">On-Device Analytics</span>
+            <span class="text-xs font-mono-code text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">On-Device Analytics</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
-              <span class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Signal Density</span>
+            <div class="p-4 bg-slate-50/80 border border-slate-200 rounded-lg space-y-1">
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Signal Density</span>
               <div class="flex items-baseline justify-between">
                 <span id="signalRatioText" class="text-2xl font-extrabold text-brand-orange font-mono-code">0%</span>
                 <span id="noiseRatioText" class="text-xs text-slate-500 font-mono-code">0% Noise</span>
               </div>
             </div>
 
-            <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
-              <span class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Tension / Blocker Gauge</span>
+            <div class="p-4 bg-slate-50/80 border border-slate-200 rounded-lg space-y-1">
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Tension Gauge</span>
               <div class="flex items-baseline justify-between">
                 <span id="tensionMeterText" class="text-2xl font-extrabold text-rose-600 font-mono-code">Low</span>
                 <span id="tensionScoreVal" class="text-xs text-slate-500 font-mono-code">0/100</span>
               </div>
             </div>
 
-            <div class="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1 md:col-span-2">
-              <span class="text-[11px] text-slate-500 uppercase tracking-wider font-bold">Unanswered Questions Radar</span>
-              <div id="unansweredList" class="text-xs text-slate-700 space-y-1 max-h-24 overflow-y-auto"></div>
+            <div class="p-4 bg-slate-50/80 border border-slate-200 rounded-lg space-y-1 md:col-span-2">
+              <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Unanswered Questions Radar</span>
+              <div id="unansweredList" class="text-xs text-slate-700 space-y-1.5 max-h-24 overflow-y-auto custom-scroll"></div>
             </div>
           </div>
         </div>
 
         <!-- Grounded Interactive Q&A ("Ask Anything") -->
-        <div id="qaSection" class="bg-brand-navy text-white rounded-xl p-6 shadow-md space-y-4">
+        <div id="qaSection" class="bg-brand-navy text-white rounded-xl p-5 sm:p-6 shadow-md space-y-4 border border-brand-navyBorder">
           <div class="flex justify-between items-center">
             <div>
               <h4 class="text-xs font-bold text-brand-orange uppercase tracking-wider flex items-center gap-1.5">
                 <i data-lucide="search" class="w-4 h-4"></i> Grounded Conversational Q&A
               </h4>
-              <p class="text-[11px] text-slate-300">Answers queries with exact quote citations. Refuses to hallucinate on absent topics.</p>
+              <p class="text-xs text-slate-300">Answers queries with exact quote citations. Refuses to hallucinate on absent topics.</p>
             </div>
             <div id="confidencePill" class="hidden"></div>
           </div>
 
           <div class="flex gap-2">
-            <input type="text" id="userQuestion" placeholder="e.g. Why was the deployment cancelled? or What task was assigned to Dave?" class="flex-1 bg-brand-navyDark border border-slate-700 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange font-mono-code" onkeydown="if(event.key==='Enter') askQuestion()">
-            <button onclick="askQuestion()" class="bg-brand-orange hover:bg-brand-orangeDark text-white font-bold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition flex items-center gap-1.5">
+            <input type="text" id="userQuestion" placeholder="e.g. Why was the deployment cancelled? or What task was assigned to Dave?" class="flex-1 bg-brand-navyLight border border-slate-700 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange font-mono-code transition" onkeydown="if(event.key==='Enter') askQuestion()">
+            <button onclick="askQuestion()" class="bg-brand-orange hover:bg-brand-orangeDark text-white font-bold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow-sm flex items-center gap-1.5 active:scale-[0.99]">
               Ask
             </button>
           </div>
 
           <!-- Quick Test Chips -->
-          <div class="flex flex-wrap gap-2 text-[11px] items-center">
-            <span class="text-slate-400">Quick tests:</span>
-            <button onclick="askSpecific('Why was the deployment cancelled?')" class="bg-brand-navyLight hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700">Why was deploy cancelled?</button>
-            <button onclick="askSpecific('What was assigned to Dave?')" class="bg-brand-navyLight hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700">What was assigned to Dave?</button>
-            <button onclick="askSpecific('What is our Q4 marketing budget?')" class="bg-brand-navyLight hover:bg-slate-700 text-amber-300 px-2.5 py-1 rounded border border-amber-800">What is Q4 marketing budget? (Test Uncertainty)</button>
+          <div class="flex flex-wrap gap-2 text-xs items-center">
+            <span class="text-slate-400">Quick queries:</span>
+            <button onclick="askSpecific('Why was the deployment cancelled?')" class="bg-brand-navyLight hover:bg-slate-800 text-slate-200 px-2.5 py-1 rounded border border-slate-700 transition">Why was deploy cancelled?</button>
+            <button onclick="askSpecific('What was assigned to Dave?')" class="bg-brand-navyLight hover:bg-slate-800 text-slate-200 px-2.5 py-1 rounded border border-slate-700 transition">What was assigned to Dave?</button>
+            <button onclick="askSpecific('What is our Q4 marketing budget?')" class="bg-brand-navyLight hover:bg-slate-800 text-amber-300 px-2.5 py-1 rounded border border-amber-800/80 transition">What is Q4 marketing budget? (Test Uncertainty)</button>
           </div>
 
           <!-- Answer Container -->
-          <div id="answerContainer" class="hidden p-4 bg-brand-navyDark border border-slate-700 rounded-lg space-y-3">
+          <div id="answerContainer" class="hidden p-4 bg-brand-navyLight border border-slate-700/80 rounded-lg space-y-3">
             <div id="answerText" class="text-xs text-slate-100 leading-relaxed font-sans"></div>
             <div id="citationsContainer" class="space-y-1.5 pt-2 border-t border-slate-800"></div>
           </div>
@@ -405,14 +430,15 @@
   </main>
 
   <!-- ============================================================== -->
-  <!-- 5. FOOTER (Minimalist Deep Navy Footer) -->
+  <!-- 5. FOOTER (Minimalist Deep Navy Footer)                        -->
   <!-- ============================================================== -->
-  <footer class="bg-brand-navy text-slate-400 py-6 border-t border-slate-800 text-xs mt-auto">
+  <footer class="bg-brand-navy text-slate-400 py-6 border-t border-brand-navyBorder text-xs mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <span class="font-bold text-white">WHAT DID I MISS.</span> — Local-First AI Chat Intelligence & Prioritizer
+        <span class="font-bold text-white tracking-tight">WHAT DID I MISS<span class="text-brand-orange">.</span></span>
+        <span class="text-slate-500 ml-2 hidden sm:inline">Local-First AI Chat Intelligence & Prioritizer</span>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-4 text-slate-400">
         <span>100% On-Device</span>
         <span>•</span>
         <span>Zero Cloud Retention</span>
@@ -468,6 +494,20 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
     let activeMessages = [];
     let isSessionLocked = false;
     const SESSION_PIN = "1234";
+
+    function selectPreset(key) {
+      // Update visual active states on tabs
+      document.querySelectorAll('.preset-tab').forEach(tab => {
+        tab.classList.remove('bg-brand-orange/20', 'text-orange-200', 'border-brand-orange/40');
+        tab.classList.add('text-slate-300', 'border-slate-700/80');
+      });
+      const activeTab = document.getElementById(`tab-${key}`);
+      if (activeTab) {
+        activeTab.classList.remove('text-slate-300', 'border-slate-700/80');
+        activeTab.classList.add('bg-brand-orange/20', 'text-orange-200', 'border-brand-orange/40');
+      }
+      loadDataset(key);
+    }
 
     function runNavSearch() {
       const q = document.getElementById('navSearchInput').value.trim();
@@ -525,7 +565,7 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
       urgentContainer.innerHTML = '';
 
       if (rawText.length < 10) {
-        errBox.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4"></i> Conversation too short to analyze. Please paste or load a chat.`;
+        errBox.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i> <span>Conversation backlog is too short to analyze. Please paste chat messages or load a scenario above.</span>`;
         errBox.classList.remove('hidden');
         updateTopMetrics(0, 0, 0, '0%');
         lucide.createIcons();
@@ -535,7 +575,7 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
       // 1. Parse & Guard
       activeMessages = window.CatchUpEngine.parseChatMessages(rawText);
       if (activeMessages.length === 0) {
-        errBox.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4"></i> Adversarial prompt injection neutralized. No valid conversation messages remained.`;
+        errBox.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4 flex-shrink-0"></i> <span>Adversarial prompt override neutralized. No valid conversational messages remained.</span>`;
         errBox.classList.remove('hidden');
         updateTopMetrics(0, 0, 0, '0%');
         lucide.createIcons();
@@ -546,18 +586,18 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
       const alerts = window.CatchUpEngine.detectUrgencyAndAlerts(activeMessages, targetUser);
       if (alerts.length > 0) {
         urgentContainer.innerHTML = alerts.map(a => `
-          <div class="p-4 rounded-xl border ${a.priority === 'P0_CRITICAL' ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-amber-50 border-amber-300 text-amber-900'} flex items-start gap-3 shadow-sm">
-            <div class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${a.priority === 'P0_CRITICAL' ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'}">
+          <div class="p-4 rounded-xl border ${a.priority === 'P0_CRITICAL' ? 'bg-rose-50/90 border-rose-200 text-rose-900' : 'bg-amber-50/90 border-amber-200 text-amber-900'} flex items-start gap-3 shadow-card">
+            <div class="px-2.5 py-0.5 rounded font-mono-code text-xs font-bold ${a.priority === 'P0_CRITICAL' ? 'bg-rose-600 text-white' : 'bg-amber-500 text-white'} flex-shrink-0">
               ${a.priority === 'P0_CRITICAL' ? '🚨 P0 CRITICAL' : '⚠️ P1 URGENT'}
             </div>
             <div class="flex-1 space-y-1">
-              <div class="flex items-center justify-between text-xs font-bold">
+              <div class="flex flex-wrap items-center justify-between text-xs font-bold gap-2">
                 <span>${escapeHtml(a.sender)}: "${escapeHtml(a.text)}"</span>
-                <span class="text-[11px] font-mono text-slate-500">${escapeHtml(a.timestamp)}</span>
+                <span class="font-mono-code text-slate-500 font-normal">${escapeHtml(a.timestamp)}</span>
               </div>
-              <div class="text-[11px] flex items-center gap-2">
+              <div class="text-xs flex flex-wrap items-center gap-2">
                 <span><strong>Reason:</strong> ${escapeHtml(a.reason)}</span>
-                ${a.deadline ? `<span class="bg-black/10 px-2 py-0.5 rounded text-[10px] font-mono font-bold">⏰ ${escapeHtml(a.deadline)}</span>` : ''}
+                ${a.deadline ? `<span class="bg-black/5 border border-black/10 px-2 py-0.5 rounded font-mono-code font-bold">⏰ ${escapeHtml(a.deadline)}</span>` : ''}
               </div>
             </div>
           </div>
@@ -572,47 +612,47 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
       document.getElementById('actionBadge').textContent = actionItems.length;
       document.getElementById('actionList').innerHTML = actionItems.length
         ? actionItems.map(a => `
-          <li class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
-            <div class="flex justify-between items-center text-[11px] font-bold">
-              <span class="text-brand-orange font-mono">${escapeHtml(a.assignee)}</span>
-              ${a.deadline ? `<span class="text-amber-800 font-mono text-[10px] bg-amber-100 border border-amber-200 px-2 py-0.5 rounded font-bold">⏰ ${escapeHtml(a.deadline)}</span>` : ''}
+          <li class="p-3 bg-slate-50/70 border border-slate-200 rounded-lg space-y-1 hover:border-slate-300 transition">
+            <div class="flex justify-between items-center text-xs font-bold">
+              <span class="text-brand-orange font-mono-code">${escapeHtml(a.assignee)}</span>
+              ${a.deadline ? `<span class="text-amber-800 font-mono-code text-xs bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">⏰ ${escapeHtml(a.deadline)}</span>` : ''}
             </div>
-            <p class="text-xs text-slate-700 font-mono">${escapeHtml(a.fullMessage)}</p>
+            <p class="text-xs text-slate-700 font-mono-code leading-relaxed">${escapeHtml(a.fullMessage)}</p>
           </li>
         `).join('')
-        : `<li class="text-slate-400 text-xs italic">No explicit action items found</li>`;
+        : `<li class="text-slate-400 text-xs italic py-2">No pending tasks or deadlines detected.</li>`;
 
       document.getElementById('mentionBadge').textContent = myMentions.length;
       document.getElementById('mentionList').innerHTML = myMentions.length
         ? myMentions.map(m => `
-          <li class="p-3 bg-blue-50 border border-blue-200 rounded-lg space-y-1">
-            <div class="flex justify-between items-center text-[11px] font-bold text-blue-800">
+          <li class="p-3 bg-blue-50/60 border border-blue-200/90 rounded-lg space-y-1 hover:border-blue-300 transition">
+            <div class="flex justify-between items-center text-xs font-bold text-blue-800">
               <span>${escapeHtml(m.sender)}</span>
-              <span class="font-mono text-[10px] text-slate-500">${escapeHtml(m.timestamp)}</span>
+              <span class="font-mono-code text-xs text-slate-500 font-normal">${escapeHtml(m.timestamp)}</span>
             </div>
-            <p class="text-xs text-blue-900 font-mono">${escapeHtml(m.text)}</p>
+            <p class="text-xs text-blue-950 font-mono-code leading-relaxed">${escapeHtml(m.text)}</p>
           </li>
         `).join('')
-        : `<li class="text-slate-400 text-xs italic">No direct mentions for "${escapeHtml(targetUser)}"</li>`;
+        : `<li class="text-slate-400 text-xs italic py-2">No direct mentions found for "${escapeHtml(targetUser)}".</li>`;
 
       // 4. Decisions
       const decisions = window.CatchUpEngine.detectDecisions(activeMessages);
       document.getElementById('decisionList').innerHTML = decisions.length
-        ? decisions.map(d => `<li class="font-mono"><strong class="text-purple-700">${escapeHtml(d.sender)}:</strong> ${escapeHtml(d.decision)}</li>`).join('')
-        : `<li class="text-slate-400 text-xs italic list-none">No team decisions finalized</li>`;
+        ? decisions.map(d => `<li class="font-medium text-slate-700 leading-relaxed"><strong class="text-emerald-700 font-bold">${escapeHtml(d.sender)}:</strong> ${escapeHtml(d.decision)}</li>`).join('')
+        : `<li class="text-slate-400 text-xs italic list-none py-1">No confirmed team decisions recorded.</li>`;
 
       // 5. Ambiguities & Conflicts
       const ambiguities = window.CatchUpEngine.detectAmbiguitiesAndConflicts(activeMessages);
       document.getElementById('ambiguityList').innerHTML = ambiguities.length
         ? ambiguities.map(u => `
-          <li class="p-2.5 bg-amber-100/60 border border-amber-200 rounded-md space-y-1">
-            <div class="font-bold text-[11px] text-amber-900">${escapeHtml(u.topic)}</div>
-            ${u.statementA ? `<div class="text-[10px] text-slate-700 font-mono">• ${escapeHtml(u.statementA.sender)}: "${escapeHtml(u.statementA.text)}"</div>` : ''}
-            ${u.statementB ? `<div class="text-[10px] text-slate-700 font-mono">• ${escapeHtml(u.statementB.sender)}: "${escapeHtml(u.statementB.text)}"</div>` : ''}
-            <div class="text-[10px] text-amber-900 font-bold mt-1">⚠️ ${escapeHtml(u.recommendation)}</div>
+          <li class="p-2.5 bg-amber-100/70 border border-amber-200 rounded-lg space-y-1">
+            <div class="font-bold text-xs text-amber-950">${escapeHtml(u.topic)}</div>
+            ${u.statementA ? `<div class="text-xs text-slate-700 font-mono-code">• ${escapeHtml(u.statementA.sender)}: "${escapeHtml(u.statementA.text)}"</div>` : ''}
+            ${u.statementB ? `<div class="text-xs text-slate-700 font-mono-code">• ${escapeHtml(u.statementB.sender)}: "${escapeHtml(u.statementB.text)}"</div>` : ''}
+            <div class="text-xs text-amber-900 font-bold mt-1 flex items-center gap-1">⚠️ ${escapeHtml(u.recommendation)}</div>
           </li>
         `).join('')
-        : `<li class="text-slate-500 text-xs italic">No unresolved ambiguities found</li>`;
+        : `<li class="text-slate-500 text-xs italic py-1">No unresolved ambiguities or contradictory directives found.</li>`;
 
       // 6. Diagnostics
       const diag = window.CatchUpEngine.computeDiagnostics(activeMessages);
@@ -622,8 +662,8 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
       document.getElementById('tensionScoreVal').textContent = `${diag.tensionScore}/100`;
 
       document.getElementById('unansweredList').innerHTML = diag.unansweredQuestions.length
-        ? diag.unansweredQuestions.map(q => `<div class="p-1 bg-white border border-slate-200 rounded">❓ <strong>${escapeHtml(q.sender)}:</strong> "${escapeHtml(q.question)}"</div>`).join('')
-        : `<div class="text-slate-400 italic">No dropped or unanswered queries</div>`;
+        ? diag.unansweredQuestions.map(q => `<div class="p-1.5 bg-white border border-slate-200/80 rounded-md text-xs">❓ <strong>${escapeHtml(q.sender)}:</strong> "${escapeHtml(q.question)}"</div>`).join('')
+        : `<div class="text-slate-400 text-xs italic py-1">All questions asked in this thread received subsequent replies.</div>`;
 
       // 7. Update Top 4 Metric Cards Dynamically
       updateTopMetrics(alerts.length, actionItems.length, decisions.length, diag.signalRatio);
@@ -660,20 +700,20 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
 
       confPill.classList.remove('hidden');
       if (res.confidence === 'HIGH') {
-        confPill.innerHTML = `<span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-600 text-white">Verified Grounded</span>`;
+        confPill.innerHTML = `<span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-600 text-white">Verified Grounded</span>`;
       } else if (res.confidence === 'MEDIUM') {
-        confPill.innerHTML = `<span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-blue-600 text-white">Probable Grounding</span>`;
+        confPill.innerHTML = `<span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-blue-600 text-white">Probable Grounding</span>`;
       } else {
-        confPill.innerHTML = `<span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-500 text-white">Uncertain / Not In Chat</span>`;
+        confPill.innerHTML = `<span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500 text-white">Uncertain / Not In Chat</span>`;
       }
 
       ansText.innerHTML = escapeHtml(res.answer);
 
       if (res.citations && res.citations.length > 0) {
-        citCont.innerHTML = `<div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Citations:</div>` +
+        citCont.innerHTML = `<div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Citations:</div>` +
           res.citations.map(c => `
-            <div class="text-[11px] bg-slate-900 border border-slate-700 p-2 rounded font-mono-code text-slate-200">
-              <span class="text-brand-orange font-bold">${escapeHtml(c.sender)}</span> <span class="text-slate-400 text-[10px]">[${escapeHtml(c.timestamp)}]</span>: "${escapeHtml(c.quote)}"
+            <div class="text-xs bg-slate-900 border border-slate-700 p-2 rounded-lg font-mono-code text-slate-200">
+              <span class="text-brand-orange font-bold">${escapeHtml(c.sender)}</span> <span class="text-slate-400 text-xs">[${escapeHtml(c.timestamp)}]</span>: "${escapeHtml(c.quote)}"
             </div>
           `).join('');
         citCont.classList.remove('hidden');
@@ -697,7 +737,7 @@ Sarah: Team, let's meet at 3:00 PM for the sprint demo.`
     // Auto-load incident dataset on initial launch
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
-      loadDataset('incident');
+      selectPreset('incident');
     });
   </script>
 </body>
